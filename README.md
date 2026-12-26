@@ -7,10 +7,10 @@
   </a>
 </p>
 
-<h3 align="center">Draw your network. NexMap checks it while you draw.</h3>
+<h3 align="center">Free, open source network diagram and rack designer for your browser</h3>
 
 <p align="center">
-  A free network and server-rack designer that runs in your web browser.<br>
+  Draw your network. NexMap checks it while you draw.<br>
   No sign-up, no install, and your work never leaves your computer.
 </p>
 
@@ -25,6 +25,9 @@
 <p align="center">
   <a href="https://nexmap.xyz/app/"><img alt="Live at nexmap.xyz/app" src="https://img.shields.io/badge/live-nexmap.xyz%2Fapp-2f6bff?style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-0bb4d4?style=flat-square"></a>
+  <a href="https://github.com/NetBlueprints/nexmap-web/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/NetBlueprints/nexmap-web?style=flat-square&color=2f6bff&label=release"></a>
+  <a href="https://github.com/NetBlueprints/nexmap-web/actions/workflows/ci.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/NetBlueprints/nexmap-web/ci.yml?branch=main&style=flat-square&label=tests"></a>
+  <a href="https://github.com/NetBlueprints/nexmap"><img alt="Desktop app for Windows, macOS and Linux" src="https://img.shields.io/badge/desktop%20app-Windows%20%7C%20macOS%20%7C%20Linux-555555?style=flat-square"></a>
   <img alt="Works offline" src="https://img.shields.io/badge/works-offline-7a5cff?style=flat-square">
   <img alt="No account needed" src="https://img.shields.io/badge/account-not%20needed-555555?style=flat-square">
 </p>
