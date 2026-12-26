@@ -6,8 +6,12 @@ minor/patch semantics are not yet enforced.
 
 ## [Unreleased]
 
+## [0.14.2] - 2026-12-26
+
 ### Fixed
 
+- **CSV files are safer to open** in a spreadsheet that separates cells with a semicolon: text from a design can't become a
+  formula there either.
 - **A logo in a coloured or dark box keeps its box.** It was cut off almost to the letters. Add such a logo once more to get it whole.
 
 ## [0.14.1] - 2026-12-26

@@ -125,10 +125,19 @@ export function parseCsv(raw: string): ParsedCsv {
 }
 
 const FORMULA_TRIGGER = /^[=+\-@\t\r]/;
+/**
+ * The same further inside. Where a comma is the decimal mark, spreadsheets split at `;` and then
+ * don't see our quotes, so a part after `;`, a tab or a line break can become a cell of its own.
+ */
+const INNER_TRIGGER = /([;\t\r\n]["\s]*)([=+\-@][^;\t\r\n]*)/g;
+/** "- a thing" in a note is a list. Nothing in it can call or fetch anything. */
+const LIST_ITEM = /^[-+] [^(|!]*$/;
 
-/** Cell text a spreadsheet won't run: one that would start a formula gets a leading quote mark. */
+/** Cell text a spreadsheet won't run: what would start a formula gets a quote mark before it. */
 export function csvInert(value: string | undefined | null): string {
-  const v = value == null ? '' : String(value);
+  const v = (value == null ? '' : String(value)).replace(INNER_TRIGGER, (all, gap: string, rest: string) =>
+    LIST_ITEM.test(rest) ? all : `${gap}'${rest}`,
+  );
   return FORMULA_TRIGGER.test(v) ? `'${v}` : v;
 }
 

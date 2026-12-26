@@ -14,7 +14,7 @@ import { buildRulesReport, type RulesReportInput } from './rulesReport';
 
 export function csvCell(value: string | undefined | null): string {
   let v = csvInert(value);
-  if (/[",\n\r]/.test(v)) v = `"${v.replace(/"/g, '""')}"`;
+  if (/[",;\t\n\r]/.test(v)) v = `"${v.replace(/"/g, '""')}"`;
   return v;
 }
 
