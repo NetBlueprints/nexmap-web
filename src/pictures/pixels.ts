@@ -23,11 +23,14 @@ export interface PixelBox {
 const FAINT = 10;
 /** Compression leaves a plain margin a little uneven. */
 const SAME = 14;
+/** A plain margin is paper, not part of the logo, from this on in each of red, green and blue. */
+const PAPER = 235;
 
 /**
  * The part of the picture with something in it: without see-through margins, and without the
- * plain margin round a picture that has a background of its own (a little of that is kept, so
- * the background doesn't touch the logo). Null when there is nothing in it.
+ * white margin of a picture that isn't see-through (a little of that is kept, so the white
+ * doesn't touch the logo). A coloured or dark box is part of the logo and stays as it is.
+ * Null when there is nothing in it.
  */
 export function contentBox({ data, width, height }: Pixels): PixelBox | null {
   const at = (x: number, y: number) => (y * width + x) * 4;
@@ -49,6 +52,7 @@ export function contentBox({ data, width, height }: Pixels): PixelBox | null {
     }
   if (x1 < 0) return null;
   if (!clear) {
+    if (Math.min(r, g, b) < PAPER) return { x: 0, y: 0, w: width, h: height };
     const air = Math.round(Math.max(x1 - x0, y1 - y0) * 0.04) + 1;
     [x0, y0, x1, y1] = [Math.max(0, x0 - air), Math.max(0, y0 - air), Math.min(width - 1, x1 + air), Math.min(height - 1, y1 + air)];
   }

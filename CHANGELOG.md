@@ -6,6 +6,10 @@ minor/patch semantics are not yet enforced.
 
 ## [Unreleased]
 
+### Fixed
+
+- **A logo in a coloured or dark box keeps its box.** It was cut off almost to the letters. Add such a logo once more to get it whole.
+
 ## [0.14.1] - 2026-12-26
 
 ### Fixed

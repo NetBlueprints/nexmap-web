@@ -20,6 +20,11 @@ describe('contentBox', () => {
     const uneven = (x: number): Rgba => [255 - (x % 5), 255, 255, 255];
     expect(contentBox(canvas(100, 100, (x, y) => (inside(x, y, 40, 40, 59, 49) ? RED : uneven(x))))).toEqual({ x: 38, y: 38, w: 24, h: 14 });
   });
+  it('keeps a coloured or dark box, which is part of the logo', () => {
+    for (const box of [[110, 20, 40, 255], [0, 0, 0, 255], [255, 220, 0, 255]] as Rgba[])
+      expect(contentBox(canvas(80, 40, (x, y) => (inside(x, y, 30, 15, 50, 25) ? WHITE : box)))).toEqual({ x: 0, y: 0, w: 80, h: 40 });
+    expect(contentBox(canvas(9, 9, () => RED))).toBeNull();
+  });
   it('leaves a photograph whole, and finds nothing in an empty picture', () => {
     expect(contentBox(canvas(20, 10, (x) => [x * 12, 0, 0, 255]))).toEqual({ x: 0, y: 0, w: 20, h: 10 });
     expect(contentBox(canvas(9, 9, () => CLEAR))).toBeNull();

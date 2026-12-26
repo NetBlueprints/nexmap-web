@@ -59,7 +59,7 @@ All of it happens on your computer. Nothing is uploaded.
 
 1. NexMap looks at what the file really is, whatever its name says, and refuses what is damaged or far too large.
 2. It draws the picture anew, away from the page you work on, and gives up if that takes too long.
-3. It cuts off empty margins, makes it at most 2,048 pixels long, and keeps only the pixels.
+3. It cuts off clear and white margins (a coloured box stays), makes it at most 2,048 pixels long, and keeps only the pixels.
 
 So nothing else gets into your project: not where a photo was taken or with which camera, and no code from an SVG. The
 picture in the project is a plain PNG or WebP of at most 512 KB.
